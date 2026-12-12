@@ -1,0 +1,18 @@
+# UnlimitedBD Local AI Monitor
+
+> Persist bounded local model-loading observations and report aggregate reported VRAM pressure and changes across samples.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Core](core.py)
+- [CLI](tool.py)
+- [Tests](test_core.py)
+- [License](LICENSE)
+
+Inputs: A local SQLite state database, caller-supplied timestamped Ollama-style running model arrays, explicit VRAM budget and warning/critical basis-point thresholds.
+
+Outputs: Latest aggregate model-reported size and VRAM bytes, pressure status, loaded/unloaded model names and bounded recent history.
+
+Limits: Monitors supplied model observations; does not query GPU sensors or guarantee actual GPU free memory. Model-reported VRAM may not equal device utilization. No model generation, loading, termination or inference benchmarks.

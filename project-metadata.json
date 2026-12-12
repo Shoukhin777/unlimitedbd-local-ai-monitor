@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-local-ai-monitor",
+  "title": "UnlimitedBD Local AI Monitor",
+  "summary": "Persist bounded local model-loading observations and report aggregate reported VRAM pressure and changes across samples.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py example.json --db state.sqlite",
+    "inputs": "A local SQLite state database, caller-supplied timestamped Ollama-style running model arrays, explicit VRAM budget and warning/critical basis-point thresholds.",
+    "outputs": "Latest aggregate model-reported size and VRAM bytes, pressure status, loaded/unloaded model names and bounded recent history.",
+    "limitations": "Monitors supplied model observations; does not query GPU sensors or guarantee actual GPU free memory. Model-reported VRAM may not equal device utilization. No model generation, loading, termination or inference benchmarks."
+  },
+  "source_files": [
+    "core.py",
+    "tool.py",
+    "example.json"
+  ],
+  "test_files": [
+    "test_core.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "local-ai",
+    "ollama",
+    "gpu-monitoring",
+    "sqlite",
+    "observability",
+    "python",
+    "open-source",
+    "unlimitedbd-labs",
+    "automation"
+  ],
+  "hashtags": [
+    "#LocalAi",
+    "#Ollama",
+    "#GpuMonitoring",
+    "#Sqlite",
+    "#Observability",
+    "#Python",
+    "#OpenSource",
+    "#UnlimitedbdLabs",
+    "#Automation"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Persist bounded local model-loading observations and report aggregate reported VRAM pressure and changes across samples. Inputs: A local SQLite state database, caller-supplied timestamped Ollama-style running model arrays, explicit VRAM budget and warning/critical basis-point thresholds. Outputs: Latest aggregate model-reported size and VRAM bytes, pressure status, loaded/unloaded model names and bounded recent history. Limits: Monitors supplied model observations; does not query GPU sensors or guarantee actual GPU free memory. Model-reported VRAM may not equal device utilization. No model generation, loading, termination or inference benchmarks.",
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not execution authorization."
+}
